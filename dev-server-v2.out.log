@@ -1,0 +1,57 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-11-29T10:47:36.153+07:00  INFO 22156 --- [news-app-back-end] [           main] c.n.backend.NewsAppBackEndApplication    : Starting NewsAppBackEndApplication v0.1.0 using Java 21.0.13.1 with PID 22156 (C:\Users\hohai\OneDrive\ドキュメント\ChatGPT\app news\news-app\news-app-back-end\target\news-app-back-end-0.1.0.jar started by hohai in C:\Users\hohai\OneDrive\ドキュメント\ChatGPT\app news\news-app\news-app-back-end)
+2026-11-29T10:47:36.155+07:00  INFO 22156 --- [news-app-back-end] [           main] c.n.backend.NewsAppBackEndApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T10:47:36.838+07:00  INFO 22156 --- [news-app-back-end] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T10:47:36.888+07:00  INFO 22156 --- [news-app-back-end] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 8 JPA repository interfaces.
+2026-11-29T10:47:37.360+07:00  INFO 22156 --- [news-app-back-end] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-29T10:47:37.377+07:00  INFO 22156 --- [news-app-back-end] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T10:47:37.377+07:00  INFO 22156 --- [news-app-back-end] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-29T10:47:37.404+07:00  INFO 22156 --- [news-app-back-end] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1200 ms
+2026-11-29T10:47:37.556+07:00  INFO 22156 --- [news-app-back-end] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T10:47:37.756+07:00  INFO 22156 --- [news-app-back-end] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:file:./data/news-app-live user=SA
+2026-11-29T10:47:37.757+07:00  INFO 22156 --- [news-app-back-end] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T10:47:37.875+07:00  INFO 22156 --- [news-app-back-end] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:file:./data/news-app-live (H2 2.5)
+2026-11-29T10:47:37.903+07:00  WARN 22156 --- [news-app-back-end] [           main] o.f.c.internal.database.base.Database    : Using H2 2.5.252 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-11-29T10:47:37.928+07:00  INFO 22156 --- [news-app-back-end] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.017s)
+2026-11-29T10:47:37.933+07:00  INFO 22156 --- [news-app-back-end] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 1
+2026-11-29T10:47:37.944+07:00  INFO 22156 --- [news-app-back-end] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - add article country and english fields"
+2026-11-29T10:47:37.988+07:00  INFO 22156 --- [news-app-back-end] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - localize public taxonomies"
+2026-11-29T10:47:38.010+07:00  INFO 22156 --- [news-app-back-end] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.054s)
+2026-11-29T10:47:38.067+07:00  INFO 22156 --- [news-app-back-end] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29T10:47:38.107+07:00  INFO 22156 --- [news-app-back-end] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-11-29T10:47:38.356+07:00  INFO 22156 --- [news-app-back-end] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T10:47:38.404+07:00  INFO 22156 --- [news-app-back-end] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:file:./data/news-app-live]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: NEWS-APP-LIVE/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T10:47:38.965+07:00  INFO 22156 --- [news-app-back-end] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T10:47:38.981+07:00  INFO 22156 --- [news-app-back-end] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T10:47:39.031+07:00  INFO 22156 --- [news-app-back-end] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T10:47:39.712+07:00  INFO 22156 --- [news-app-back-end] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-11-29T10:47:40.333+07:00  INFO 22156 --- [news-app-back-end] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-29T10:47:40.388+07:00  INFO 22156 --- [news-app-back-end] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-29T10:47:40.407+07:00  INFO 22156 --- [news-app-back-end] [           main] c.n.backend.NewsAppBackEndApplication    : Started NewsAppBackEndApplication in 4.518 seconds (process running for 4.848)
+2026-11-29T10:47:40.564+07:00  WARN 22156 --- [news-app-back-end] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-29T10:47:40.564+07:00  WARN 22156 --- [news-app-back-end] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-29T10:47:47.615+07:00  INFO 22156 --- [news-app-back-end] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T10:47:47.616+07:00  INFO 22156 --- [news-app-back-end] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T10:47:47.617+07:00  INFO 22156 --- [news-app-back-end] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-29T10:47:48.150+07:00  INFO 22156 --- [news-app-back-end] [nio-8080-exec-3] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 324 ms
+2026-11-29T11:55:55.969+07:00  WARN 22156 --- [news-app-back-end] [l-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=49m18s272ms747µs800ns).
