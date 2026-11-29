@@ -13,7 +13,7 @@ Frontend repository: https://github.com/HoHaiHa/news-app-front-end
 - Role-based authorization for editors and administrators.
 - H2 for local development and PostgreSQL support for deployment.
 - Flyway migrations and OpenAPI 3 documentation.
-- Image uploads up to 10 MB; supported formats are PNG, JPEG, GIF, and WebP.
+- Image uploads up to 10 MB; supported formats are PNG, JPEG, GIF, and WebP. Storage can use local disk in development or Cloudflare R2 in deployment.
 
 ## Technology
 
@@ -96,7 +96,13 @@ Configuration is read from environment variables or standard Spring properties. 
 | BOOTSTRAP_ADMIN | true | Create the initial administrator if no users exist |
 | ADMIN_EMAIL | admin@newsapp.local | Initial administrator email |
 | ADMIN_PASSWORD | empty | Initial password; generated once if empty |
-| UPLOAD_DIR | ./uploads | Local image upload destination |
+| UPLOAD_DIR | ./uploads | Local image upload destination when STORAGE_PROVIDER=local |
+| STORAGE_PROVIDER | local | Image storage backend: local or r2 |
+| R2_ENDPOINT | empty | Account S3 API endpoint, for example https://<account-id>.r2.cloudflarestorage.com |
+| R2_BUCKET | empty | R2 bucket name |
+| R2_ACCESS_KEY_ID | empty | R2 token access key ID; keep private |
+| R2_SECRET_ACCESS_KEY | empty | R2 token secret; keep private and never commit |
+| R2_PUBLIC_BASE_URL | empty | Public bucket base URL used in image responses |
 
 For PostgreSQL, set DATABASE_URL, DATABASE_USERNAME, DATABASE_PASSWORD, and DATABASE_DRIVER. Flyway runs migrations at startup; Hibernate validates the schema.
 
@@ -145,3 +151,22 @@ The repository deploys a static Swagger UI to GitHub Pages from the committed Op
 - OpenAPI source: https://github.com/HoHaiHa/news-app-back-end/blob/main/openapi.json
 
 The first deployment requires GitHub Pages to use GitHub Actions as its publishing source.
+### Cloudflare R2 image storage
+
+The upload API keeps its existing contract (`POST /api/admin/uploads/images`, multipart field `file`, response `{ "url": "..." }`). Set these variables in the backend environment to enable R2:
+
+~~~text
+STORAGE_PROVIDER=r2
+R2_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
+R2_BUCKET=newsora-media
+R2_ACCESS_KEY_ID=<your R2 access key ID>
+R2_SECRET_ACCESS_KEY=<your R2 secret access key>
+R2_PUBLIC_BASE_URL=https://<your public bucket domain>
+~~~
+
+Use the bucket's S3 API endpoint and an R2 token scoped to this bucket with Object Read & Write. The S3 client uses region `auto`, path-style requests, and disables chunked encoding for R2 compatibility. The public base URL must point to a bucket domain that can serve uploaded objects. Cloudflare's `r2.dev` development URL is rate-limited; configure a custom domain for production.
+
+For local Windows development, copy `.env.example` to `.env` (the file is ignored by Git), enter the R2 credentials there, set `STORAGE_PROVIDER=r2`, and run `.\mvnw.cmd spring-boot:run`. Spring imports this `.env` file automatically. For deployment, use the platform's secret manager instead. Do not paste secret keys into Git, issue trackers, or chat.
+
+The one-time legacy migration is controlled by `R2_MIGRATE_LOCAL_UPLOADS=true`. On startup it uploads files from `uploads/` under their existing object keys and rewrites matching references in article cover/body/English-body fields, topic images, and media images. It writes `data/.r2-legacy-image-migration-complete` only after the migration succeeds. Keep the local files as a backup until you verify the R2 objects; the migration does not delete them. Turn the flag back off after success. In this development environment, all 3 existing PNG files were migrated and verified over HTTPS.
+

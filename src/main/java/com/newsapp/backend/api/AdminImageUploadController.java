@@ -1,6 +1,9 @@
 package com.newsapp.backend.api;
 
-import org.springframework.beans.factory.annotation.Value;
+import com.newsapp.backend.service.ImageStorageException;
+import com.newsapp.backend.service.ImageStorageService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -9,12 +12,8 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
 
@@ -24,10 +23,10 @@ import java.util.UUID;
 @SecurityRequirement(name = "bearerAuth")
 public class AdminImageUploadController {
     private static final long MAX_FILE_SIZE = 10L * 1024 * 1024;
-    private final Path uploadDirectory;
+    private final ImageStorageService imageStorageService;
 
-    public AdminImageUploadController(@Value("${app.upload-dir:./uploads}") String uploadDirectory) {
-        this.uploadDirectory = Path.of(uploadDirectory).toAbsolutePath().normalize();
+    public AdminImageUploadController(ImageStorageService imageStorageService) {
+        this.imageStorageService = imageStorageService;
     }
 
     @PostMapping(path = "/images", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -36,17 +35,14 @@ public class AdminImageUploadController {
         if (file.getSize() > MAX_FILE_SIZE) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The image file must be 10 MB or smaller.");
 
         String extension = imageExtension(file);
-        String fileName = UUID.randomUUID() + extension;
-        Path destination = uploadDirectory.resolve(fileName).normalize();
-        if (!destination.startsWith(uploadDirectory)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid image file name.");
-
+        String key = UUID.randomUUID() + extension;
         try {
-            Files.createDirectories(uploadDirectory);
-            file.transferTo(destination);
+            return Map.of("url", imageStorageService.store(key, file.getBytes(), contentType(extension)));
         } catch (IOException exception) {
-            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "The image could not be saved.", exception);
+            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "The image could not be read.", exception);
+        } catch (ImageStorageException exception) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "The image could not be stored.", exception);
         }
-        return Map.of("url", "/uploads/" + fileName);
     }
 
     private String imageExtension(MultipartFile file) {
@@ -60,6 +56,16 @@ public class AdminImageUploadController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The image file could not be read.", exception);
         }
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Use a PNG, JPEG, GIF, or WebP image.");
+    }
+
+    private String contentType(String extension) {
+        return switch (extension) {
+            case ".png" -> "image/png";
+            case ".jpg" -> "image/jpeg";
+            case ".gif" -> "image/gif";
+            case ".webp" -> "image/webp";
+            default -> throw new IllegalArgumentException("Unsupported image extension.");
+        };
     }
 
     private boolean startsWith(byte[] value, int... prefix) {
