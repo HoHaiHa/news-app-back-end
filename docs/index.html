@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Newsora API reference generated from the committed OpenAPI specification.">
+  <title>Newsora API Reference</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    body { margin: 0; background: #f4f6f8; color: #20262b; font-family: Arial, sans-serif; }
+    .docs-header { padding: 22px max(24px, calc((100vw - 1180px) / 2)); background: #20282e; color: #fff; }
+    .docs-header h1 { margin: 0 0 7px; font-size: 22px; }
+    .docs-header p { margin: 0; color: #d0d8dc; font-size: 14px; }
+    .docs-note { max-width: 1180px; margin: 18px auto 0; padding: 12px 16px; background: #fff8e8; border: 1px solid #f1dfb4; color: #775400; font-size: 13px; }
+    #swagger-ui { max-width: 1220px; margin: 18px auto; }
+    .swagger-ui .topbar { display: none; }
+    @media (max-width: 760px) { .docs-note { margin: 14px; } #swagger-ui { margin: 14px; } }
+  </style>
+</head>
+<body>
+  <header class="docs-header">
+    <h1>Newsora API Reference</h1>
+    <p>OpenAPI 3.1 · Static documentation hosted on GitHub Pages</p>
+  </header>
+  <div class="docs-note">This page displays the committed API contract and does not require the API server. Request execution is disabled.</div>
+  <main id="swagger-ui" aria-label="API operations"></main>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      SwaggerUIBundle({
+        url: './openapi.json',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        displayRequestDuration: true,
+        filter: true,
+        docExpansion: 'list',
+        supportedSubmitMethods: [],
+        presets: [SwaggerUIBundle.presets.apis],
+        layout: 'BaseLayout'
+      });
+    });
+  </script>
+</body>
+</html>

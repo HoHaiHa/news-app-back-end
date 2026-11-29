@@ -137,3 +137,11 @@ For production, serve the frontend and API over HTTPS and route /api, /sitemap.x
 The complete OpenAPI 3.1 document is committed as [openapi.json](./openapi.json). GitHub can display this specification directly; it does not require the backend to be running. This file is a snapshot and should be refreshed when API routes or DTOs change.
 
 Local Swagger UI is still available at http://localhost:8080/swagger-ui.html while the backend is running.
+## Interactive Swagger UI
+
+The repository deploys a static Swagger UI to GitHub Pages from the committed OpenAPI file. It displays the API contract without a running backend; request execution is disabled.
+
+- Swagger UI: https://hohaiha.github.io/news-app-back-end/
+- OpenAPI source: https://github.com/HoHaiHa/news-app-back-end/blob/main/openapi.json
+
+The first deployment requires GitHub Pages to use GitHub Actions as its publishing source.
