@@ -131,3 +131,9 @@ src/main/resources/
 ~~~
 
 For production, serve the frontend and API over HTTPS and route /api, /sitemap.xml, /robots.txt, /swagger-ui.html, and /v3/api-docs as appropriate. Disable public Swagger access if required by the deployment policy.
+
+## Static Swagger documentation on GitHub
+
+The complete OpenAPI 3.1 document is committed as [openapi.json](./openapi.json). GitHub can display this specification directly; it does not require the backend to be running. This file is a snapshot and should be refreshed when API routes or DTOs change.
+
+Local Swagger UI is still available at http://localhost:8080/swagger-ui.html while the backend is running.
